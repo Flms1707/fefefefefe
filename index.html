@@ -3,98 +3,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Efeito Hover Capitã Marvel</title>
+    <title>Efeito 3D Pop-Out - Capitã Marvel</title>
     <style>
-        /* Estilos básicos para centralizar o exemplo na tela */
+        /* Reset e centralização na tela */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background-color: #f0f0f0;
-            font-family: sans-serif;
+            background-color: #0d0d11; /* Fundo escuro para destacar o efeito 3D */
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            /* Ativa a perspectiva 3D no ambiente geral */
+            perspective: 1000px; 
         }
 
-        /* O quadrado colorido (container principal) */
-        .card-container {
-            width: 600px;
-            height:400px;
-            /* Gradiente solicitado no background */
-            background: linear-gradient(45deg, #d41e31, #491f8f);
-            border-radius: 20px;
+        /* O Container que cria a cena 3D */
+        .card-scene {
+            width: 400px;
+            height: 400px;
             position: relative;
-            overflow: hidden; /* Garante que nada saia do quadrado */
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
         }
 
-        /* Área do texto (começa escondida à esquerda) */
-        .info-texto {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 50%; /* Ocupa metade do quadrado */
+        /* O Card propriamente dito */
+        .card-container {
+            width: 100%;
             height: 100%;
-            padding: 30px;
-            box-sizing: border-box;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            opacity: 0; /* Invisível inicialmente */
-            transform: translateX(-20px); /* Levemente para a esquerda */
-            transition: all 0.5s ease-in-out; /* Transição suave */
-            z-index: 2;
+            position: relative;
+            border-radius: 20px;
+            /* Define que os filhos vão respeitar o espaço 3D (Z-index real) */
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
-        .info-texto h2 {
-            margin-top: 0;
-            font-size: 24px;
-        }
-
-        .info-texto p {
-            font-size: 14px;
-            line-height: 1.6;
-        }
-
-        /* Container da imagem da personagem */
-        .personagem-img {
+        /* Camada 1: O Fundo colorido com o gradiente */
+        .card-background {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            object-fit: contain; /* Ajusta a imagem sem distorcer */
-            z-index: 1;
-            /* Centraliza a imagem inicialmente */
-            transform: scale(1) translateX(0);
-            transition: all 0.5s ease-in-out; /* Transição suave */
+            background: linear-gradient(45deg, #d41e31, #491f8f);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            /* Recua o fundo ligeiramente no eixo Z */
+            transform: translateZ(0px);
+            transition: all 0.5s ease;
         }
+
+        /* Camada 2: Área de texto (Flutua no meio do caminho) */
+        .info-texto {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 55%;
+            height: 100%;
+            padding: 35px 25px;
+            box-sizing: border-box;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            /* Começa invisível e recuado à esquerda */
+            transform: translateX(-30px) translateZ(30px); 
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: 3;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.5);
+        }
+
+        .info-texto h2 {
+            margin-top: 0;
+            font-size: 26px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .info-texto p {
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: #f0e6ff;
+        }
+
+        /* Camada 3: A Personagem (Fica saltada para a frente e centralizada inicialmente) */
+        .personagem-img {
+            position: absolute;
+            bottom: 0; /* Alinha na base para dar efeito de totem */
+            left: 0;
+            width: 100%;
+            height: 110%; /* Ligeiramente maior para "sair" para fora do topo do card */
+            object-fit: contain;
+            pointer-events: none; /* Ignora o mouse para não quebrar o hover do container */
+            z-index: 4;
+            /* Salta a imagem muito à frente no eixo Z */
+            transform: translateZ(60px) translateX(0) scale(1);
+            filter: drop-shadow(0 15px 20px rgba(0, 0, 0, 0.7)); /* Sombra realista projetada no fundo */
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
 
         /* --- EFEITOS AO PASSAR O MOUSE (HOVER) --- */
 
-        /* 1. Move a personagem para a direita */
-        .card-container:hover .personagem-img {
-            transform: scale(1) translateX(30%); /* Diminui levemente e move para a direita */
+        /* 1. Inclina levemente o card inteiro em 3D */
+        .card-scene:hover .card-container {
+            transform: rotateY(-15px) rotateX(5deg);
         }
 
-        /* 2. Mostra o texto do lado esquerdo */
-        .card-container:hover .info-texto {
-            opacity: 1; /* Torna visível */
-            transform: translateX(0); /* Move para a posição original */
+        /* 2. Empurra a personagem independentemente para a direita e aumenta de tamanho */
+        .card-scene:hover .personagem-img {
+            /* Alterado: translateX foi para 45% (mais para a direita) e o scale para 1.4 (maior) */
+            transform: translateZ(120px) translateX(45%) scale(1.4);
+            filter: drop-shadow(-25px 25px 30px rgba(0, 0, 0, 0.8)); /* Ajuste na sombra para a nova escala */
+        }
+
+        /* 3. Revela o texto flutuando na esquerda */
+        .card-scene:hover .info-texto {
+            opacity: 1;
+            transform: translateX(0) translateZ(40px); /* Flutua entre o fundo e a personagem */
         }
     </style>
 </head>
 <body>
 
-    <div class="card-container">
-        <div class="info-texto">
-            <h2>Capitã Marvel</h2>
-            <p><strong>Nome:</strong> Carol Danvers</p>
-            <p>Piloto da Força Aérea dos EUA, ganhou poderes cósmicos após ser exposta à energia do Tesseract. Possui superforça, voo e projeção de energia.</p>
-        </div>
+    <div class="card-scene">
+        <div class="card-container">
+            
+            <div class="card-background"></div>
 
-        <img src="/tmp/guest-dpamso/Downloads/1.png" alt="Capitã Marvel" class="personagem-img">
+            <div class="info-texto">
+                <h2>Capitã Marvel</h2>
+                <p><strong>Identidade:</strong> Carol Danvers</p><br>
+                <p>Ex-piloto da Força Aérea modificada por energia cósmica. Possui força sobre-humana, capacidade de voo e manipulação de energia estelar ativa.</p>
+            </div>
+
+            <img src="1.png" alt="Capitã Marvel" class="personagem-img">
+
+        </div>
     </div>
 
 </body>
