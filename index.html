@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Efeito Hover Capitã Marvel</title>
+    <style>
+        /* Estilos básicos para centralizar o exemplo na tela */
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+            font-family: sans-serif;
+        }
+
+        /* O quadrado colorido (container principal) */
+        .card-container {
+            width: 600px;
+            height:400px;
+            /* Gradiente solicitado no background */
+            background: linear-gradient(45deg, #d41e31, #491f8f);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden; /* Garante que nada saia do quadrado */
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Área do texto (começa escondida à esquerda) */
+        .info-texto {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 50%; /* Ocupa metade do quadrado */
+            height: 100%;
+            padding: 30px;
+            box-sizing: border-box;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0; /* Invisível inicialmente */
+            transform: translateX(-20px); /* Levemente para a esquerda */
+            transition: all 0.5s ease-in-out; /* Transição suave */
+            z-index: 2;
+        }
+
+        .info-texto h2 {
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .info-texto p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Container da imagem da personagem */
+        .personagem-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Ajusta a imagem sem distorcer */
+            z-index: 1;
+            /* Centraliza a imagem inicialmente */
+            transform: scale(1) translateX(0);
+            transition: all 0.5s ease-in-out; /* Transição suave */
+        }
+
+        /* --- EFEITOS AO PASSAR O MOUSE (HOVER) --- */
+
+        /* 1. Move a personagem para a direita */
+        .card-container:hover .personagem-img {
+            transform: scale(1) translateX(30%); /* Diminui levemente e move para a direita */
+        }
+
+        /* 2. Mostra o texto do lado esquerdo */
+        .card-container:hover .info-texto {
+            opacity: 1; /* Torna visível */
+            transform: translateX(0); /* Move para a posição original */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="info-texto">
+            <h2>Capitã Marvel</h2>
+            <p><strong>Nome:</strong> Carol Danvers</p>
+            <p>Piloto da Força Aérea dos EUA, ganhou poderes cósmicos após ser exposta à energia do Tesseract. Possui superforça, voo e projeção de energia.</p>
+        </div>
+
+        <img src="/tmp/guest-dpamso/Downloads/1.png" alt="Capitã Marvel" class="personagem-img">
+    </div>
+
+</body>
+</html>
